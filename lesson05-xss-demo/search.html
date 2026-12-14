@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Поиск (уязвимый)</title>
+</head>
+<body>
+  <h1>Поиск по сайту</h1>
+
+  <form>
+    <p><input name="search" placeholder="Что ищем?">
+      <button type="submit">Найти</button></p>
+  </form>
+
+  <h2 id="result"></h2>
+
+  <script>
+    // «Отражённый» сценарий: параметр search из адреса
+    // «отражается» на странице через innerHTML.
+    // Нюанс: в браузерном файле без сервера отражение делает
+    // сам JS (location.search) -- формально это разновидность
+    // DOM-based XSS, но сценарий атаки тот же: ссылка с инъекцией.
+    var params = new URLSearchParams(location.search);
+    var q = params.get('search') || '';
+
+    if (q) {
+      document.getElementById('result').innerHTML =
+        'Результаты поиска: ' + q;
+    }
+  </script>
+</body>
+</html>
