@@ -20,6 +20,9 @@ XSS, CSRF, SSRF, XXE — и способы защиты от них. Курс н
 | `lesson03-sql-injection` | Урок 3. SQL-инъекции | уязвимое приложение (новости + форма входа), MariaDB с дампом пользователей; docker compose + Makefile (`make up`) |
 | `lesson04-sql-injection-fix` | Урок 4. Защита от SQL-инъекций | тот же полигон, но с подготовленными запросами PDO; порты 8090/8091 — можно держать поднятым одновременно с уроком 3 и сравнивать |
 | `lesson05-xss-demo` | Урок 5. XSS | браузерные демо без сервера и docker: все три типа XSS (открываются двойным кликом) |
+| `lesson06-escaping` | Урок 6. Экранирование HTML | гостевая книга на PHP + MariaDB: сырой текст в базе, два вывода — уязвимый и с `htmlspecialchars()` (docker compose, `make up`) |
+| `lesson07-cookies` | Урок 7. Куки и HttpOnly | одна страница на PHP: две куки (обычная и HttpOnly) и кто их видит (`php -S localhost:8070`) |
+| `lesson08-session-fixation` | Урок 8. Угон сессии | фиксация сессии на чистом PHP: уязвимая версия и версия с `session_regenerate_id()` (`php -S localhost:8071`) |
 
 Уроки 0–2 (история, уровни безопасности, OWASP Top 10) —
 теоретические, кода не содержат.
